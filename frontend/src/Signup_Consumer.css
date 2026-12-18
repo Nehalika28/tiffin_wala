@@ -1,0 +1,41 @@
+*{
+        background: linear-gradient(135deg, #fff8ed, #f5dfc4);
+}
+.inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100vh;
+    margin: auto;
+   
+}
+.inner input{
+    width:400px;
+    height: 50px;
+     background: white;
+     padding:10px;
+     border:none;
+     border-radius: 20px;
+
+}
+.inner h1{
+    padding-bottom: 20px;
+    color:#9a4b20;
+}
+.inner button{
+     width:400px;
+    height: 50px;
+    border:none;
+    background: white;
+    border-radius: 20px;
+    margin-top: 10px;
+    
+}
+#signup{
+    background:#9a4b20;
+}
+.inner p{
+    padding-top: 20px;
+}
