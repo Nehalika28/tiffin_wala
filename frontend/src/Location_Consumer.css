@@ -1,0 +1,138 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.location-page {
+  min-height: 100vh;
+  background: #fffaf0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  font-family: "DM Sans", sans-serif;
+}
+
+.location-card {
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(41, 75, 50, 0.10);
+}
+
+.location-card h2 {
+  color: #294b32;
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.location-subtitle {
+  text-align: center;
+  color: #81796c;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.detect-btn {
+  width: 100%;
+  padding: 13px;
+  border: 2px solid #294b32;
+  border-radius: 9px;
+  background: #294b32;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.detect-btn:hover {
+  background: #3c6847;
+  border-color: #3c6847;
+}
+
+.or-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #a49a8a;
+  font-size: 13px;
+  margin: 25px 0;
+}
+
+.or-divider::before,
+.or-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e9e1d5;
+}
+
+.location-card h3 {
+  color: #294b32;
+  font-size: 17px;
+  margin-bottom: 18px;
+}
+
+.location-input {
+  width: 100%;
+  padding: 13px 15px;
+  margin-bottom: 15px;
+  border: 1px solid #ded8cc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  background: #fffdf9;
+  color: #333;
+  transition: 0.3s;
+}
+
+.location-input:focus {
+  border-color: #294b32;
+  box-shadow: 0 0 0 3px rgba(41, 75, 50, 0.08);
+}
+
+.location-input::placeholder {
+  color: #aaa397;
+}
+
+.save-location-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+  background: #d47e36;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.save-location-btn:hover {
+  background: #b96729;
+}
+
+.location-error {
+  color: #c0392b;
+  font-size: 13px;
+  margin-top: 15px;
+  text-align: center;
+}
+
+@media (max-width: 500px) {
+  .location-card {
+    padding: 28px 20px;
+  }
+
+  .location-card h2 {
+    font-size: 25px;
+  }
+}

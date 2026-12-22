@@ -81,7 +81,8 @@ app.post(
             })
              console.log(consumer)
             return res.status(200).json({
-                message: "Consumer created suffessfully"
+                message: "Consumer created suffessfully",
+                consumerId: consumer.id
             });
 
         } catch (error) {
@@ -93,7 +94,56 @@ app.post(
         }
     }
 );
+interface locationofuser{
+    place:string,
+    city:string,
+    state:string,
+    pincode:string
+    consumerId: number;
+}
+app.post("/location" ,  async (
+        req: Request<{}, {}, locationofuser>,
+        res: Response
+    )=>{
+     const place=req.body.place;
+     const city=req.body.city;
+     const state=req.body.state;
+     const pincode=req.body.pincode;
+     if(!place ||!city||!state||!pincode){
+        return res.status(400).json({
+                    message: "All fields are required"
+                });
+     }
+        const consumerId = Number(req.body.consumerId);
 
+            if (!consumerId) {
+                return res.status(400).json({
+                    message: "Consumer ID is required"
+                });
+            }
+
+
+            const location = await prisma.location.create({
+                data: {
+                 place,
+                    city,
+                    state,
+                    pincode,
+                    consumer: {
+                        connect: {
+                            id: consumerId
+                        }
+                    }
+                }
+            });
+
+            return res.status(201).json({
+                message: "Location saved successfully",
+                location
+            });
+
+
+    })
 app.listen(3000, () => {
     console.log("Server running on port 3000");
 });

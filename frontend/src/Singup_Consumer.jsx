@@ -25,10 +25,13 @@ export default function Signup_Consumer() {
         password,
         confirm_password
       })
-        alert(user.data.message);
+console.log(user.data);
 
-            // Navigate after successful signup
-            navigate("/Login_Consumer");
+navigate("/Location_Consumer", {
+    state: {
+        consumerId: user.data.consumerId
+    }
+});
     }
     catch(error){
         console.log(error);

@@ -9,4 +9,5 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/Consumer.js'
+export type * from './models/Location.js'
 export type * from './commonInputTypes.js'

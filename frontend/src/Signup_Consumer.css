@@ -1,41 +1,129 @@
-*{
-        background: linear-gradient(135deg, #fff8ed, #f5dfc4);
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
+
+body {
+    background: #fffaf0;
+    font-family: "DM Sans", sans-serif;
+    color: #294b32;
+}
+
 .inner {
+    width: 100%;
+    max-width: 440px;
+    margin: 55px auto;
+    padding: 35px 32px;
+    background: #fffaf0;
+    border: 1px solid #e5d9c5;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(41, 75, 50, 0.08);
+
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    width: 100%;
-    min-height: 100vh;
-    margin: auto;
-   
 }
-.inner input{
-    width:400px;
-    height: 50px;
-     background: white;
-     padding:10px;
-     border:none;
-     border-radius: 20px;
 
+.inner h1 {
+    font-family: "Playfair Display", serif;
+    font-size: 30px;
+    color: #294b32;
+    margin-bottom: 28px;
+    text-align: center;
 }
-.inner h1{
-    padding-bottom: 20px;
-    color:#9a4b20;
+
+.inner input {
+    width: 100%;
+    height: 48px;
+    padding: 0 15px;
+    margin-bottom: 15px;
+
+    background: #fffaf0;
+    border: 1px solid #d8cbb5;
+    border-radius: 9px;
+    outline: none;
+
+    font-size: 14px;
+    color: #294b32;
+    transition: border-color 0.2s ease;
 }
-.inner button{
-     width:400px;
-    height: 50px;
-    border:none;
-    background: white;
-    border-radius: 20px;
-    margin-top: 10px;
-    
+
+.inner input::placeholder {
+    color: #93866f;
 }
-#signup{
-    background:#9a4b20;
+
+.inner input:focus {
+    border-color: #d47e36;
 }
-.inner p{
-    padding-top: 20px;
+
+#signup {
+    width: 100%;
+    height: 48px;
+    margin-top: 5px;
+
+    background: #294b32;
+    color: #fffaf0;
+    border: 1px solid #294b32;
+    border-radius: 9px;
+
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#signup:hover {
+    background: #d47e36;
+    border-color: #d47e36;
+}
+
+.inner p {
+    font-size: 13px;
+    color: #746b5b;
+    text-align: center;
+    margin-top: 17px;
+}
+
+.inner p a {
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.inner p a:hover {
+    text-decoration: underline;
+}
+
+.inner button:not(#signup) {
+    width: 100%;
+    height: 45px;
+    margin-top: 5px;
+
+    background: #fffaf0;
+    color: #294b32;
+    border: 1px solid #d8cbb5;
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.inner button:not(#signup):hover {
+    border-color: #d47e36;
+    color: #d47e36;
+}
+
+@media (max-width: 480px) {
+    .inner {
+        width: 90%;
+        margin: 35px auto;
+        padding: 28px 22px;
+    }
+
+    .inner h1 {
+        font-size: 26px;
+    }
 }

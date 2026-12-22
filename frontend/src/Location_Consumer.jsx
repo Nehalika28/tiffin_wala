@@ -1,7 +1,15 @@
 import { useState } from "react";
-
+import "./Location_Consumer.css";
+import { useLocation } from "react-router-dom";
+import axios from "axios";
 export default function Location_Consumer() {
 
+
+ const routeLocation = useLocation();
+
+    const consumerId = routeLocation.state?.consumerId;
+
+    console.log(consumerId);
   const [location, setLocation] = useState({
     place: "",
     city: "",
@@ -11,7 +19,46 @@ export default function Location_Consumer() {
 
   const [error, setError] = useState("");
 
-  
+async function savelocation() {
+    try {
+        if (
+            !location.place ||
+            !location.city ||
+            !location.state ||
+            !location.pincode
+        ) {
+            alert("All fields are required");
+            return;
+        }
+
+        if (!consumerId) {
+            alert("Consumer ID is missing. Please signup again.");
+            return;
+        }
+
+        const response = await axios.post(
+            "http://localhost:3000/location",
+            {
+                place: location.place,
+                city: location.city,
+                state: location.state,
+                pincode: location.pincode,
+                consumerId: consumerId
+            }
+        );
+
+        alert(response.data.message);
+
+    } catch (error) {
+        console.log(error);
+
+        alert(
+            error.response?.data?.message ||
+            "Unable to save location"
+        );
+    }
+}
+
   const getLocation = () => {
     navigator.geolocation.getCurrentPosition(
       async (position) => {
@@ -51,48 +98,32 @@ export default function Location_Consumer() {
   };
 
   return (
-    <div>
-      <h2>Consumer Signup</h2>
+   <div className="location-page">
+  <div className="location-card">
+    <h2>Delivery Location</h2>
+    <p className="location-subtitle">
+      Tell us where you want your tiffin delivered ❤️
+    </p>
 
-      <button type="button" onClick={getLocation}>
-        Detect My Location
-      </button>
+    <button className="detect-btn" type="button" onClick={getLocation}>
+      Detect My Location
+    </button>
 
-      <h3>Or Enter Location Manually</h3>
+    <div className="or-divider">OR</div>
 
-      <input
-        name="place"
-        placeholder="Enter Area / Locality"
-        value={location.place}
-        onChange={handleChange}
-      />
+    <h3>Enter Location Manually</h3>
 
-      <input
-        name="city"
-        placeholder="Enter City"
-        value={location.city}
-        onChange={handleChange}
-      />
+    <input className="location-input" name="place" placeholder="Enter Area / Locality" value={location.place} onChange={handleChange} />
+    <input className="location-input" name="city" placeholder="Enter City" value={location.city} onChange={handleChange} />
+    <input className="location-input" name="state" placeholder="Enter State" value={location.state} onChange={handleChange} />
+    <input className="location-input" name="pincode" placeholder="Enter Pincode" value={location.pincode} onChange={handleChange} />
 
-      <input
-        name="state"
-        placeholder="Enter State"
-        value={location.state}
-        onChange={handleChange}
-      />
+    <button className="save-location-btn" type="button" onClick={savelocation}>
+      Save Location
+    </button>
 
-      <input
-        name="pincode"
-        placeholder="Enter Pincode"
-        value={location.pincode}
-        onChange={handleChange}
-      />
-
-      <button type="button" onClick={() => console.log(location)}>
-        Save Location
-      </button>
-
-      {error && <p>{error}</p>}
-    </div>
+    {error && <p className="location-error">{error}</p>}
+  </div>
+</div>
   );
 }

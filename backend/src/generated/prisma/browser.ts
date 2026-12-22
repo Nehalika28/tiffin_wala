@@ -22,3 +22,8 @@ export * from './enums.js';
  * 
  */
 export type Consumer = Prisma.ConsumerModel
+/**
+ * Model Location
+ * 
+ */
+export type Location = Prisma.LocationModel

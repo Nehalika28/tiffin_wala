@@ -51,7 +51,8 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  Consumer: 'Consumer'
+  Consumer: 'Consumer',
+  Location: 'Location'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -75,10 +76,22 @@ export const ConsumerScalarFieldEnum = {
   name: 'name',
   email: 'email',
   number: 'number',
-  password: 'password'
+  password: 'password',
+  locationId: 'locationId'
 } as const
 
 export type ConsumerScalarFieldEnum = (typeof ConsumerScalarFieldEnum)[keyof typeof ConsumerScalarFieldEnum]
+
+
+export const LocationScalarFieldEnum = {
+  id: 'id',
+  place: 'place',
+  city: 'city',
+  state: 'state',
+  pincode: 'pincode'
+} as const
+
+export type LocationScalarFieldEnum = (typeof LocationScalarFieldEnum)[keyof typeof LocationScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -95,4 +108,12 @@ export const QueryMode = {
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

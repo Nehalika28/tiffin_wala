@@ -28,10 +28,12 @@ export type AggregateConsumer = {
 
 export type ConsumerAvgAggregateOutputType = {
   id: number | null
+  locationId: number | null
 }
 
 export type ConsumerSumAggregateOutputType = {
   id: number | null
+  locationId: number | null
 }
 
 export type ConsumerMinAggregateOutputType = {
@@ -40,6 +42,7 @@ export type ConsumerMinAggregateOutputType = {
   email: string | null
   number: string | null
   password: string | null
+  locationId: number | null
 }
 
 export type ConsumerMaxAggregateOutputType = {
@@ -48,6 +51,7 @@ export type ConsumerMaxAggregateOutputType = {
   email: string | null
   number: string | null
   password: string | null
+  locationId: number | null
 }
 
 export type ConsumerCountAggregateOutputType = {
@@ -56,16 +60,19 @@ export type ConsumerCountAggregateOutputType = {
   email: number
   number: number
   password: number
+  locationId: number
   _all: number
 }
 
 
 export type ConsumerAvgAggregateInputType = {
   id?: true
+  locationId?: true
 }
 
 export type ConsumerSumAggregateInputType = {
   id?: true
+  locationId?: true
 }
 
 export type ConsumerMinAggregateInputType = {
@@ -74,6 +81,7 @@ export type ConsumerMinAggregateInputType = {
   email?: true
   number?: true
   password?: true
+  locationId?: true
 }
 
 export type ConsumerMaxAggregateInputType = {
@@ -82,6 +90,7 @@ export type ConsumerMaxAggregateInputType = {
   email?: true
   number?: true
   password?: true
+  locationId?: true
 }
 
 export type ConsumerCountAggregateInputType = {
@@ -90,6 +99,7 @@ export type ConsumerCountAggregateInputType = {
   email?: true
   number?: true
   password?: true
+  locationId?: true
   _all?: true
 }
 
@@ -185,6 +195,7 @@ export type ConsumerGroupByOutputType = {
   email: string
   number: string
   password: string
+  locationId: number | null
   _count: ConsumerCountAggregateOutputType | null
   _avg: ConsumerAvgAggregateOutputType | null
   _sum: ConsumerSumAggregateOutputType | null
@@ -216,6 +227,8 @@ export type ConsumerWhereInput = {
   email?: Prisma.StringFilter<"Consumer"> | string
   number?: Prisma.StringFilter<"Consumer"> | string
   password?: Prisma.StringFilter<"Consumer"> | string
+  locationId?: Prisma.IntNullableFilter<"Consumer"> | number | null
+  location?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
 }
 
 export type ConsumerOrderByWithRelationInput = {
@@ -224,18 +237,22 @@ export type ConsumerOrderByWithRelationInput = {
   email?: Prisma.SortOrder
   number?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  locationId?: Prisma.SortOrderInput | Prisma.SortOrder
+  location?: Prisma.LocationOrderByWithRelationInput
 }
 
 export type ConsumerWhereUniqueInput = Prisma.AtLeast<{
   id?: number
   email?: string
   number?: string
+  locationId?: number
   AND?: Prisma.ConsumerWhereInput | Prisma.ConsumerWhereInput[]
   OR?: Prisma.ConsumerWhereInput[]
   NOT?: Prisma.ConsumerWhereInput | Prisma.ConsumerWhereInput[]
   name?: Prisma.StringFilter<"Consumer"> | string
   password?: Prisma.StringFilter<"Consumer"> | string
-}, "id" | "email" | "number">
+  location?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
+}, "id" | "email" | "number" | "locationId">
 
 export type ConsumerOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -243,6 +260,7 @@ export type ConsumerOrderByWithAggregationInput = {
   email?: Prisma.SortOrder
   number?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  locationId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ConsumerCountOrderByAggregateInput
   _avg?: Prisma.ConsumerAvgOrderByAggregateInput
   _max?: Prisma.ConsumerMaxOrderByAggregateInput
@@ -259,6 +277,7 @@ export type ConsumerScalarWhereWithAggregatesInput = {
   email?: Prisma.StringWithAggregatesFilter<"Consumer"> | string
   number?: Prisma.StringWithAggregatesFilter<"Consumer"> | string
   password?: Prisma.StringWithAggregatesFilter<"Consumer"> | string
+  locationId?: Prisma.IntNullableWithAggregatesFilter<"Consumer"> | number | null
 }
 
 export type ConsumerCreateInput = {
@@ -266,6 +285,7 @@ export type ConsumerCreateInput = {
   email: string
   number: string
   password: string
+  location?: Prisma.LocationCreateNestedOneWithoutConsumerInput
 }
 
 export type ConsumerUncheckedCreateInput = {
@@ -274,6 +294,7 @@ export type ConsumerUncheckedCreateInput = {
   email: string
   number: string
   password: string
+  locationId?: number | null
 }
 
 export type ConsumerUpdateInput = {
@@ -281,6 +302,7 @@ export type ConsumerUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.LocationUpdateOneWithoutConsumerNestedInput
 }
 
 export type ConsumerUncheckedUpdateInput = {
@@ -289,6 +311,7 @@ export type ConsumerUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type ConsumerCreateManyInput = {
@@ -297,6 +320,7 @@ export type ConsumerCreateManyInput = {
   email: string
   number: string
   password: string
+  locationId?: number | null
 }
 
 export type ConsumerUpdateManyMutationInput = {
@@ -312,6 +336,7 @@ export type ConsumerUncheckedUpdateManyInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   number?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type ConsumerCountOrderByAggregateInput = {
@@ -320,10 +345,12 @@ export type ConsumerCountOrderByAggregateInput = {
   email?: Prisma.SortOrder
   number?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  locationId?: Prisma.SortOrder
 }
 
 export type ConsumerAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  locationId?: Prisma.SortOrder
 }
 
 export type ConsumerMaxOrderByAggregateInput = {
@@ -332,6 +359,7 @@ export type ConsumerMaxOrderByAggregateInput = {
   email?: Prisma.SortOrder
   number?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  locationId?: Prisma.SortOrder
 }
 
 export type ConsumerMinOrderByAggregateInput = {
@@ -340,10 +368,17 @@ export type ConsumerMinOrderByAggregateInput = {
   email?: Prisma.SortOrder
   number?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  locationId?: Prisma.SortOrder
 }
 
 export type ConsumerSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  locationId?: Prisma.SortOrder
+}
+
+export type ConsumerNullableScalarRelationFilter = {
+  is?: Prisma.ConsumerWhereInput | null
+  isNot?: Prisma.ConsumerWhereInput | null
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -358,6 +393,92 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type ConsumerCreateNestedOneWithoutLocationInput = {
+  create?: Prisma.XOR<Prisma.ConsumerCreateWithoutLocationInput, Prisma.ConsumerUncheckedCreateWithoutLocationInput>
+  connectOrCreate?: Prisma.ConsumerCreateOrConnectWithoutLocationInput
+  connect?: Prisma.ConsumerWhereUniqueInput
+}
+
+export type ConsumerUncheckedCreateNestedOneWithoutLocationInput = {
+  create?: Prisma.XOR<Prisma.ConsumerCreateWithoutLocationInput, Prisma.ConsumerUncheckedCreateWithoutLocationInput>
+  connectOrCreate?: Prisma.ConsumerCreateOrConnectWithoutLocationInput
+  connect?: Prisma.ConsumerWhereUniqueInput
+}
+
+export type ConsumerUpdateOneWithoutLocationNestedInput = {
+  create?: Prisma.XOR<Prisma.ConsumerCreateWithoutLocationInput, Prisma.ConsumerUncheckedCreateWithoutLocationInput>
+  connectOrCreate?: Prisma.ConsumerCreateOrConnectWithoutLocationInput
+  upsert?: Prisma.ConsumerUpsertWithoutLocationInput
+  disconnect?: Prisma.ConsumerWhereInput | boolean
+  delete?: Prisma.ConsumerWhereInput | boolean
+  connect?: Prisma.ConsumerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ConsumerUpdateToOneWithWhereWithoutLocationInput, Prisma.ConsumerUpdateWithoutLocationInput>, Prisma.ConsumerUncheckedUpdateWithoutLocationInput>
+}
+
+export type ConsumerUncheckedUpdateOneWithoutLocationNestedInput = {
+  create?: Prisma.XOR<Prisma.ConsumerCreateWithoutLocationInput, Prisma.ConsumerUncheckedCreateWithoutLocationInput>
+  connectOrCreate?: Prisma.ConsumerCreateOrConnectWithoutLocationInput
+  upsert?: Prisma.ConsumerUpsertWithoutLocationInput
+  disconnect?: Prisma.ConsumerWhereInput | boolean
+  delete?: Prisma.ConsumerWhereInput | boolean
+  connect?: Prisma.ConsumerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ConsumerUpdateToOneWithWhereWithoutLocationInput, Prisma.ConsumerUpdateWithoutLocationInput>, Prisma.ConsumerUncheckedUpdateWithoutLocationInput>
+}
+
+export type ConsumerCreateWithoutLocationInput = {
+  name: string
+  email: string
+  number: string
+  password: string
+}
+
+export type ConsumerUncheckedCreateWithoutLocationInput = {
+  id?: number
+  name: string
+  email: string
+  number: string
+  password: string
+}
+
+export type ConsumerCreateOrConnectWithoutLocationInput = {
+  where: Prisma.ConsumerWhereUniqueInput
+  create: Prisma.XOR<Prisma.ConsumerCreateWithoutLocationInput, Prisma.ConsumerUncheckedCreateWithoutLocationInput>
+}
+
+export type ConsumerUpsertWithoutLocationInput = {
+  update: Prisma.XOR<Prisma.ConsumerUpdateWithoutLocationInput, Prisma.ConsumerUncheckedUpdateWithoutLocationInput>
+  create: Prisma.XOR<Prisma.ConsumerCreateWithoutLocationInput, Prisma.ConsumerUncheckedCreateWithoutLocationInput>
+  where?: Prisma.ConsumerWhereInput
+}
+
+export type ConsumerUpdateToOneWithWhereWithoutLocationInput = {
+  where?: Prisma.ConsumerWhereInput
+  data: Prisma.XOR<Prisma.ConsumerUpdateWithoutLocationInput, Prisma.ConsumerUncheckedUpdateWithoutLocationInput>
+}
+
+export type ConsumerUpdateWithoutLocationInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type ConsumerUncheckedUpdateWithoutLocationInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
 
 
 export type ConsumerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -366,6 +487,8 @@ export type ConsumerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   email?: boolean
   number?: boolean
   password?: boolean
+  locationId?: boolean
+  location?: boolean | Prisma.Consumer$locationArgs<ExtArgs>
 }, ExtArgs["result"]["consumer"]>
 
 export type ConsumerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -374,6 +497,8 @@ export type ConsumerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   email?: boolean
   number?: boolean
   password?: boolean
+  locationId?: boolean
+  location?: boolean | Prisma.Consumer$locationArgs<ExtArgs>
 }, ExtArgs["result"]["consumer"]>
 
 export type ConsumerSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -382,6 +507,8 @@ export type ConsumerSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   email?: boolean
   number?: boolean
   password?: boolean
+  locationId?: boolean
+  location?: boolean | Prisma.Consumer$locationArgs<ExtArgs>
 }, ExtArgs["result"]["consumer"]>
 
 export type ConsumerSelectScalar = {
@@ -390,19 +517,32 @@ export type ConsumerSelectScalar = {
   email?: boolean
   number?: boolean
   password?: boolean
+  locationId?: boolean
 }
 
-export type ConsumerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "number" | "password", ExtArgs["result"]["consumer"]>
+export type ConsumerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "number" | "password" | "locationId", ExtArgs["result"]["consumer"]>
+export type ConsumerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  location?: boolean | Prisma.Consumer$locationArgs<ExtArgs>
+}
+export type ConsumerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  location?: boolean | Prisma.Consumer$locationArgs<ExtArgs>
+}
+export type ConsumerIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  location?: boolean | Prisma.Consumer$locationArgs<ExtArgs>
+}
 
 export type $ConsumerPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Consumer"
-  objects: {}
+  objects: {
+    location: Prisma.$LocationPayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
     email: string
     number: string
     password: string
+    locationId: number | null
   }, ExtArgs["result"]["consumer"]>
   composites: {}
 }
@@ -797,6 +937,7 @@ readonly fields: ConsumerFieldRefs;
  */
 export interface Prisma__ConsumerClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  location<T extends Prisma.Consumer$locationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Consumer$locationArgs<ExtArgs>>): Prisma.Prisma__LocationClient<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -831,6 +972,7 @@ export interface ConsumerFieldRefs {
   readonly email: Prisma.FieldRef<"Consumer", 'String'>
   readonly number: Prisma.FieldRef<"Consumer", 'String'>
   readonly password: Prisma.FieldRef<"Consumer", 'String'>
+  readonly locationId: Prisma.FieldRef<"Consumer", 'Int'>
 }
     
 
@@ -847,6 +989,10 @@ export type ConsumerFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the Consumer
    */
   omit?: Prisma.ConsumerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConsumerInclude<ExtArgs> | null
   /**
    * Filter, which Consumer to fetch.
    */
@@ -866,6 +1012,10 @@ export type ConsumerFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensio
    */
   omit?: Prisma.ConsumerOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConsumerInclude<ExtArgs> | null
+  /**
    * Filter, which Consumer to fetch.
    */
   where: Prisma.ConsumerWhereUniqueInput
@@ -883,6 +1033,10 @@ export type ConsumerFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the Consumer
    */
   omit?: Prisma.ConsumerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConsumerInclude<ExtArgs> | null
   /**
    * Filter, which Consumer to fetch.
    */
@@ -932,6 +1086,10 @@ export type ConsumerFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extension
    */
   omit?: Prisma.ConsumerOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConsumerInclude<ExtArgs> | null
+  /**
    * Filter, which Consumer to fetch.
    */
   where?: Prisma.ConsumerWhereInput
@@ -979,6 +1137,10 @@ export type ConsumerFindManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the Consumer
    */
   omit?: Prisma.ConsumerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConsumerInclude<ExtArgs> | null
   /**
    * Filter, which Consumers to fetch.
    */
@@ -1028,6 +1190,10 @@ export type ConsumerCreateArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   omit?: Prisma.ConsumerOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConsumerInclude<ExtArgs> | null
+  /**
    * The data needed to create a Consumer.
    */
   data: Prisma.XOR<Prisma.ConsumerCreateInput, Prisma.ConsumerUncheckedCreateInput>
@@ -1061,6 +1227,10 @@ export type ConsumerCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extens
    */
   data: Prisma.ConsumerCreateManyInput | Prisma.ConsumerCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConsumerIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1075,6 +1245,10 @@ export type ConsumerUpdateArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Omit specific fields from the Consumer
    */
   omit?: Prisma.ConsumerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConsumerInclude<ExtArgs> | null
   /**
    * The data needed to update a Consumer.
    */
@@ -1127,6 +1301,10 @@ export type ConsumerUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extens
    * Limit how many Consumers to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConsumerIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1141,6 +1319,10 @@ export type ConsumerUpsertArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Omit specific fields from the Consumer
    */
   omit?: Prisma.ConsumerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConsumerInclude<ExtArgs> | null
   /**
    * The filter to search for the Consumer to update in case it exists.
    */
@@ -1168,6 +1350,10 @@ export type ConsumerDeleteArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   omit?: Prisma.ConsumerOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConsumerInclude<ExtArgs> | null
+  /**
    * Filter which Consumer to delete.
    */
   where: Prisma.ConsumerWhereUniqueInput
@@ -1188,6 +1374,25 @@ export type ConsumerDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
+ * Consumer.location
+ */
+export type Consumer$locationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Location
+   */
+  select?: Prisma.LocationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Location
+   */
+  omit?: Prisma.LocationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LocationInclude<ExtArgs> | null
+  where?: Prisma.LocationWhereInput
+}
+
+/**
  * Consumer without action
  */
 export type ConsumerDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1199,4 +1404,8 @@ export type ConsumerDefaultArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the Consumer
    */
   omit?: Prisma.ConsumerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConsumerInclude<ExtArgs> | null
 }

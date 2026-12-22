@@ -8,9 +8,20 @@ datasource db {
 }
 
 model Consumer {
-  id       Int    @id @default(autoincrement())
-  name     String
-  email    String @unique
-  number   String @unique
-  password String
+  id         Int       @id @default(autoincrement())
+  name       String
+  email      String    @unique
+  number     String    @unique
+  password   String
+  location   Location? @relation(fields: [locationId], references: [id])
+  locationId Int?      @unique
+}
+
+model Location {
+  id       Int       @id @default(autoincrement())
+  place    String
+  city    String
+  state    String
+  pincode  String
+  consumer Consumer?
 }
